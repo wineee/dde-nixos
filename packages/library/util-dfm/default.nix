@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "util-dfm";
-  version = "1.4.5";
+  version = "1.4.6";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = "util-dfm";
     rev = finalAttrs.version;
-    hash = "sha256-hvYG3DGfJX0la2mWFnfCFroZ0H3h274NY9aRtSMNckI=";
+    hash = "sha256-78fd/yC3isWEshpPd8nBD17G6m3j2o/QWy+Ultvqct0=";
   };
 
   nativeBuildInputs = [

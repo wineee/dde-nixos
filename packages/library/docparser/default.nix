@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "docparser";
-  version = "1.0.26";
+  version = "1.0.27";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = "docparser";
     rev = finalAttrs.version;
-    hash = "sha256-5OlIspH7F/YigQvAaPVPSQElDprrmCjId7QSD/A/wxo=";
+    hash = "sha256-g08nioVbweuT2eSOxZcCKLCbjo9U4Fco0y4SqLOTL2A=";
   };
 
   nativeBuildInputs = [

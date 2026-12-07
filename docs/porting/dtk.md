@@ -1,6 +1,6 @@
 # DTK 库移植文档
 
-> 状态：全部 Qt6、最新版本（6.7.50 / dtksystemsettings 6.6.22）。
+> 状态：全部 Qt6、最新版本（6.7.55 / dtksystemsettings 6.6.22）。
 > 命名约定：DTK 库「去 6 后缀」（`dtkcore`/`dtkgui`/`dtkwidget`/`dtkdeclarative`/
 > `dtksystemsettings`/`dtklog`），区别于参考项目 `dtk6*` 命名。
 
@@ -8,12 +8,12 @@
 
 | 包 | 版本 | Qt | 依赖链 | 备注 |
 |---|---|---|---|---|
-| dtkcommon | 6.7.50 | 无 | — | 纯 cmake，提供 DSG 配置 json |
-| dtklog | 6.7.50 | Qt6 | qtbase + spdlog + systemd(可选) | 日志库 |
-| dtkcore | 6.7.50 | Qt6 | dtkcommon + dtklog + lshw + libuchardet | 核心库，提供 Dtk6Core/Dtk6Tools/Dtk6DConfig cmake |
-| dtkgui | 6.7.50 | Qt6 | dtkcore + librsvg | GUI 基础，提供 Dtk6Gui cmake |
-| dtkwidget | 6.7.50 | Qt6 | dtkgui + cups + libstartup_notification | 控件库，提供 Dtk6Widget cmake |
-| dtkdeclarative | 6.7.50 | Qt6 | dtkgui + qtdeclarative + qtshadertools + qt5compat | QML 扩展 |
+| dtkcommon | 6.7.55 | 无 | — | 纯 cmake，提供 DSG 配置 json |
+| dtklog | 6.7.55 | Qt6 | qtbase + spdlog + systemd(可选) | 日志库 |
+| dtkcore | 6.7.55 | Qt6 | dtkcommon + dtklog + lshw + libuchardet | 核心库，提供 Dtk6Core/Dtk6Tools/Dtk6DConfig cmake |
+| dtkgui | 6.7.55 | Qt6 | dtkcore + librsvg + treeland-protocols + wayland-protocols | GUI 基础，提供 Dtk6Gui cmake |
+| dtkwidget | 6.7.55 | Qt6 | dtkgui + cups + libstartup_notification | 控件库，提供 Dtk6Widget cmake |
+| dtkdeclarative | 6.7.55 | Qt6 | dtkgui + qtdeclarative + qtshadertools + qt5compat | QML 扩展 |
 | dtksystemsettings | 6.6.22 | Qt6 | dtkcore + libxcrypt | 系统设置辅助 |
 | qt6integration | 6.0.50 | Qt6 | dtkwidget | Qt 平台主题插件（DTK 生态） |
 | qt6platform-plugins | 6.0.50 | Qt6 | qtbase 私有 xcb 头 | Qt 平台插件 xcb（DTK 生态） |
@@ -60,6 +60,12 @@
 - 无 gsettings schema / dbus service / systemd unit。
 
 ### dtkgui
+- **6.7.55 新增 Treeland 平台插件**：`src/plugins/plugins.cmake` 的
+  `DTK_DISABLE_TREELAND` 默认 OFF，`try_compile` 探测 `treeland_test` 需要
+  `TreelandProtocols`、`WaylandProtocols`、`ECM`。因此新增
+  `treeland-protocols` + `wayland-protocols`（buildInputs）和
+  `kdePackages.extra-cmake-modules`（nativeBuildInputs；顶层
+  `extra-cmake-modules` 别名已随 KDE5 移除）。
 - **postPatch**：
   - `src/util/dsvgrenderer.cpp`：`QLibrary("rsvg-2","2")` → librsvg 绝对路径
     （NixOS 无 `/usr/lib` 供 dlopen 查找）。

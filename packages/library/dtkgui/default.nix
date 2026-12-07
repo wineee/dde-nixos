@@ -5,20 +5,23 @@
   cmake,
   pkg-config,
   qt6Packages,
+  kdePackages,
   dtkcommon,
   dtkcore,
   librsvg,
+  treeland-protocols,
+  wayland-protocols,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dtkgui";
-  version = "6.7.50";
+  version = "6.7.55";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = "dtkgui";
     rev = finalAttrs.version;
-    hash = "sha256-McPspHK2F5rrO339LJrgw8XDuTGMFaJO9/QCpwPxrOU=";
+    hash = "sha256-1J8jLHvVJESDXckHBjM43pTFRW0xyW9VGowzQ8gwiOk=";
   };
 
   patches = [
@@ -38,12 +41,15 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     qt6Packages.qttools
     qt6Packages.wrapQtAppsHook
+    kdePackages.extra-cmake-modules
   ];
 
   buildInputs = [
     qt6Packages.qtbase
     qt6Packages.qtwayland
     librsvg
+    treeland-protocols
+    wayland-protocols
   ];
 
   propagatedBuildInputs = [

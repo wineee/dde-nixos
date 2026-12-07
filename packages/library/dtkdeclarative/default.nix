@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dtkdeclarative";
-  version = "6.7.50";
+  version = "6.7.55";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = "dtkdeclarative";
     rev = finalAttrs.version;
-    hash = "sha256-x62jzHrEcIFeMettwpCp6xdE9m2OsLJjwT8l53+B4gM=";
+    hash = "sha256-9CylgRPbjw5z6hamrQvXN2lBOcgiLrpo5fyrHHuCloc=";
   };
 
   patches = [

@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dtkwidget";
-  version = "6.7.50";
+  version = "6.7.55";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = "dtkwidget";
     rev = finalAttrs.version;
-    hash = "sha256-TsBRuDaylxEAFDHDKmXqJyizQRBpErBh7FSH33l6h7Q=";
+    hash = "sha256-5n0vhOB4pKipx9JJe0uuOlLBW0/hqynyvnBMnSXc7tI=";
   };
 
   patches = [

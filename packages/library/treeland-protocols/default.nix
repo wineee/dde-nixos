@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation rec {
   pname = "treeland-protocols";
-  version = "0.7.0";
+  version = "0.9.1";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = pname;
     rev = version;
-    hash = "sha256-cWMCw0oY5Fvxv1FtIzfwmqiGOddQT7ILpysldmGo44g=";
+    hash = "sha256-uqWaiIHLXuIQQ0VaZd07l7oDtZKYgZlR8eoogi5ZGxE=";
   };
 
   nativeBuildInputs = [

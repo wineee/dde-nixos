@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation rec {
   pname = "dtkcommon";
-  version = "6.7.50";
+  version = "6.7.55";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = pname;
     rev = version;
-    hash = "sha256-xwg7xkwD+ujU3Dn0XwKdAouP+hyczgqkFWRSVUV7IRw=";
+    hash = "sha256-eFAkcBCxnaBQZTG+E+S3LcwhePAVYW+S/N+qgRGm23Y=";
   };
 
   nativeBuildInputs = [ cmake ];

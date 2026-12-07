@@ -48,10 +48,10 @@
 
 > 版本号以各包 `default.nix` 的 `version` 为准（2026-10-15 核对）。
 
-- ✅ DTK（全 Qt6，统一 6.7.50；`dtksystemsettings` 6.6.22）：
+- ✅ DTK（全 Qt6，统一 6.7.55；`dtksystemsettings` 6.6.22）：
   `dtkcommon`/`dtklog`/`dtkcore`/`dtkgui`/`dtkwidget`/`dtkdeclarative`/
   `dtksystemsettings`；`qt6integration`/`qt6platform-plugins`（6.0.50）、
-  `treeland-protocols`（0.7.0）。
+  `treeland-protocols`（0.9.1）。
 - ✅ 应用（**全部 Qt6，11 个**）：`deepin-terminal`（6.5.40）、
   `deepin-calculator`（6.5.40）、`deepin-compressor`（6.5.36）、
   `deepin-draw`（6.5.43）、`deepin-editor`（6.7.0）、`deepin-music`（7.0.70）、

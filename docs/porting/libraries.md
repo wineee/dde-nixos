@@ -8,13 +8,13 @@
 | 包 | 版本 | 来源 | 用途 | 备注 |
 |---|---|---|---|---|
 | deepin-pdfium | 1.5.8 | linuxdeepin | PDF 渲染（bundled pdfium） | .pc double-prefix 用 patch 修 |
-| docparser | 1.0.26 | linuxdeepin | 全文搜索文档解析 | .pc double-prefix 用 patch 修；-pie 已 drop |
+| docparser | 1.0.27 | linuxdeepin | 全文搜索文档解析 | .pc double-prefix 用 patch 修；-pie 已 drop |
 | gio-qt | 0.0.16 | linuxdeepin | GIO 的 Qt 封装 | 仅 qt6；CMAKE_INSTALL_LIBDIR=lib |
 | gsettings-qt6 | 1.1.1 | nixpkgs lomiri-qt6.gsettings-qt | GSettings Qt6 绑定 | 原样复用 nixpkgs；下游自适配 |
 | qt6mpris | 1.0.0.1-1deepin2 | deepin-community | MPRIS Qt6 绑定 | qmake；路径已 patch |
-| treeland-protocols | 0.7.0 | linuxdeepin | Wayland 协议 XML | 纯协议文件 |
+| treeland-protocols | 0.9.1 | linuxdeepin | Wayland 协议 XML | 纯协议文件 |
 | udisks2-qt6 | 6.0.1 | linuxdeepin | UDisks2 D-Bus Qt6 绑定 | .pc double-prefix 用 patch 修 |
-| util-dfm | 1.4.5 | linuxdeepin | 文件管理器底层库 | .pc 用 _FULL_ 路径，正确 |
+| util-dfm | 1.4.6 | linuxdeepin | 文件管理器底层库 | .pc 用 _FULL_ 路径，正确 |
 | dde-seatd | 0.9.3-3 | linuxdeepin | seatd 服务 | 见 core 文档 |
 
 ## 逐库说明
@@ -57,7 +57,11 @@
 
 ### treeland-protocols
 - 纯 Wayland 协议 XML（treeland 私有协议），无代码、无路径。
-- 上游最新 0.7.0，与 treeland 0.11.0 配套。
+- 0.9.1 相比 0.7.0：旧协议（treeland-ddm-v1、
+  foreign-toplevel-manager-unstable-v2、virtual-output-manager-v1 等）移入
+  `deprecated/` 目录，但 `TREELAND_PROTOCOLS_INSTALL_DEPRECATED` 默认 ON
+  仍会安装，故 ddm/dde-shell 等引用旧协议的旧消费者无需改动；新增
+  `treeland-activation-token-unstable-v1` 等协议。
 
 ### udisks2-qt6
 - UDisks2 D-Bus 接口的 Qt6 绑定（生成 dbus 接口代码，无 dbus service 文件）。

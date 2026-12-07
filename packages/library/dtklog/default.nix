@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dtklog";
-  version = "6.7.50";
+  version = "6.7.55";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = "dtklog";
     rev = finalAttrs.version;
-    hash = "sha256-yjRapg6mNq0edPj5nLJ+wcqqsuEODdPV8+AgRJk6QNQ=";
+    hash = "sha256-DHgbqGc3qqCXmTaQW5/MFr7m0o33ssk4/K34mrsmAb8=";
   };
 
   nativeBuildInputs = [

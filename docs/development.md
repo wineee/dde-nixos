@@ -14,23 +14,23 @@ be re-enabled one by one as it is upgraded.
 
 | Package          | Version | Qt   | Notes                                  |
 |------------------|---------|------|----------------------------------------|
-| dtkcommon        | 6.7.50  | n/a  | provides `DtkBuildHelper.cmake`         |
-| dtklog           | 6.7.50  | Qt6  | was `dtk6log`, now `dtklog`            |
-| dtkcore          | 6.7.50  | Qt6  | was `dtkcore` (Qt5) + `dtk6core`       |
-| dtkgui           | 6.7.50  | Qt6  | was `dtkgui` (Qt5) + `dtk6gui`         |
-| dtkwidget        | 6.7.50  | Qt6  | was `dtkwidget` (Qt5) + `dtk6widget`   |
-| dtkdeclarative   | 6.7.50  | Qt6  | was `dtkdeclarative` (Qt5) + `dtk6declarative` |
+| dtkcommon        | 6.7.55  | n/a  | provides `DtkBuildHelper.cmake`         |
+| dtklog           | 6.7.55  | Qt6  | was `dtk6log`, now `dtklog`            |
+| dtkcore          | 6.7.55  | Qt6  | was `dtkcore` (Qt5) + `dtk6core`       |
+| dtkgui           | 6.7.55  | Qt6  | was `dtkgui` (Qt5) + `dtk6gui`         |
+| dtkwidget        | 6.7.55  | Qt6  | was `dtkwidget` (Qt5) + `dtk6widget`   |
+| dtkdeclarative   | 6.7.55  | Qt6  | was `dtkdeclarative` (Qt5) + `dtk6declarative` |
 | dtksystemsettings| 6.6.22  | Qt6  | was `dtk6systemsettings`               |
 | qt6platform-plugins | 6.0.50 | Qt6 |                                      |
 | qt6integration | 6.0.50 | Qt6 | depends on dtkwidget                 |
-| treeland-protocols | 0.7.0 | n/a |                                      |
+| treeland-protocols | 0.9.1 | n/a |                                      |
 | dde-seatd | 0.9.3-3 | n/a | renamed libseat-compatible seat daemon |
 | deepin-pdfium | 1.5.8 | Qt6 | PDFium rendering lib (was Qt5 qmake) |
-| docparser | 1.0.26 | n/a | doc content analysis lib (was Qt5) |
+| docparser | 1.0.27 | n/a | doc content analysis lib (was Qt5) |
 | gio-qt | 0.0.16 | Qt6 | was Qt5 (now qt6-only via patch) |
 | udisks2-qt6 | 6.0.1 | Qt6 | replaces udisks2-qt5 (deleted) |
 | qt6mpris | 1.0.0.1-1deepin2 | Qt6 | was already Qt6; version bump |
-| util-dfm | 1.4.5 | Qt6 | dfm6-io/mount/burn/search libs |
+| util-dfm | 1.4.6 | Qt6 | dfm6-io/mount/burn/search libs |
 | dde-account-faces | 1.0.19 | n/a | data (avatars) |
 | deepin-gtk-theme | 25.3.7 | n/a | data (GTK themes) |
 | deepin-sound-theme | 15.10.6 | n/a | data (sounds) |
@@ -78,6 +78,20 @@ be re-enabled one by one as it is upgraded.
 | deepin-anything-module | 7.1.0 | n/a | `vfs_monitor.ko` kbuild module (built per running kernel) |
 
 ## Upgrade log
+
+- **dtk 六件套** `6.7.50` -> `6.7.55`（dtkcommon/dtklog/dtkcore/dtkgui/
+  dtkwidget/dtkdeclarative）。dtkgui 6.7.55 起新增 Treeland 平台插件
+  （`DTK_DISABLE_TREELAND` 默认 OFF），需补 `treeland-protocols`、
+  `wayland-protocols` 依赖和 `kdePackages.extra-cmake-modules`（顶层
+  `extra-cmake-modules` 别名已随 KDE5 移除）。
+- **docparser** `1.0.26` -> `1.0.27`。
+- **treeland-protocols** `0.7.0` -> `0.9.1`。旧协议（treeland-ddm-v1、
+  foreign-toplevel-manager-unstable-v2、virtual-output-manager-v1 等）移入
+  `deprecated/` 但默认仍安装，ddm/dde-shell 等旧消费者无需改动；新增
+  `treeland-activation-token-unstable-v1` 等协议。
+- **util-dfm** `1.4.5` -> `1.4.6`。
+- 新增 `scripts/` 维护脚本：`dde-tools.sh check|prefetch|upgrade|bump`，
+  用于批量检查/升级 `packages/library/` 版本并抓取 SRI hash。
 
 - **dtkcommon** `5.7.13` -> `6.7.50`. Installs both `DtkConfig.cmake` and
   `Dtk6Config.cmake` plus `DtkBuildHelper`.

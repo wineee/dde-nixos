@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dtkcore";
-  version = "6.7.50";
+  version = "6.7.55";
 
   src = fetchFromGitHub {
     owner = "linuxdeepin";
     repo = "dtkcore";
     rev = finalAttrs.version;
-    hash = "sha256-eJDGcqFUykdHSwzaJDnNGsCZFoDGNLfc/KxFoBW+pjA=";
+    hash = "sha256-WsZLi37S96PgCoxb+GREM82rXW1U+NwZ1UiGjKFF9/8=";
   };
 
   patches = [
