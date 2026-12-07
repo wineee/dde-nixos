@@ -10,7 +10,7 @@
 ```
 glib（getSchemaPath / glib-compile-schemas）
   ← dde-grand-search
-  ← startdde
+  ← dde-daemon
   ← deepin-desktop-schemas
   ← gsettings-desktop-schemas   # dde-appearance 需要 org.gnome.desktop.background
   ← extraGSettingsOverridePackages（NixOS 选项）

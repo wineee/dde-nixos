@@ -3,7 +3,7 @@
   runCommand,
   glib,
   dde-grand-search,
-  startdde,
+  dde-daemon,
   deepin-desktop-schemas,
   gsettings-desktop-schemas,
   extraGSettingsOverrides ? "",
@@ -23,7 +23,7 @@ let
   # dconfig migration). Don't "fix" those packages to produce a schema.
   gsettingsOverridePackages = [
     dde-grand-search
-    startdde
+    dde-daemon
     deepin-desktop-schemas
     gsettings-desktop-schemas # dde-appearance need org.gnome.desktop.background
   ]

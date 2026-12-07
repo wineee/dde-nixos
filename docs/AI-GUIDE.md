@@ -33,7 +33,7 @@
 │   ├── core/                 # 核心组件（dde-session、dde-shell、dde-*-manager…）
 │   ├── apps/                 # 桌面应用（deepin-terminal 等）
 │   ├── artwork/              # 主题/图标/壁纸/头像（纯数据）
-│   ├── go-package/           # Go 服务（dde-daemon、startdde…）
+│   ├── go-package/           # Go 服务（dde-daemon、dde-api…）
 │   └── tools/                # 构建/工具（deepin-gettext-tools 等）
 ├── nixos-modules/deepin/     # NixOS 模块
 ├── docs/                     # development.md（维护状态）+ 本文件
@@ -62,7 +62,7 @@
   （可用 `environment.deepin.excludePackages` 排除）。
 - ✅ 支撑库：`deepin-pdfium`、`docparser`、`gio-qt`、`udisks2-qt6`、`qt6mpris`、
   `util-dfm`。
-- ✅ Go 服务：`dde-api`（6.0.48）、`dde-daemon`（6.1.108）、`startdde`（6.1.6）、
+- ✅ Go 服务：`dde-api`（6.0.48）、`dde-daemon`（6.1.108）、
   `deepin-pw-check`（6.0.12）、`deepin-desktop-schemas`（6.0.13）。
 - ✅ 工具：`deepin-anything`（7.1.0，Qt6）+ `deepin-anything-module`
   （vfs_monitor.ko，按运行内核构建）。

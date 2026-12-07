@@ -43,7 +43,6 @@ be re-enabled one by one as it is upgraded.
 | dde-api | 6.0.48 | n/a | Go D-Bus service (thumbnails, sound, etc) |
 | dde-daemon | 6.1.108 | n/a | Go system/session daemon (16 binaries) |
 | deepin-desktop-schemas | 6.0.13 | n/a | Go gschema build tool + schemas |
-| startdde | 6.1.6 | n/a | Go session starter |
 | dde-application-manager | 1.2.62 | Qt6 | Qt6 (Dtk6 Core + systemd + treeland-protocols) |
 | deepin-service-manager | 1.0.24 | Qt6 | Qt6 (Dtk6 Core + libqdbusservice) |
 | dde-tray-loader | 2.0.42 | Qt6 | Qt6 (Dtk6 + KF6WindowSystem) |
@@ -300,10 +299,6 @@ be re-enabled one by one as it is upgraded.
   imports go-lib). Refreshed `vendorHash`. 后续重构：`grep -rl "/usr/share"`
   循环（误伤 debian/rpm/archlinux 打包目录）改为明确列出 7 个 `schemas/` +
   `overrides/` 源文件逐个 `substituteInPlace --replace-fail`。
-- **startdde** `6.0.15` -> `6.1.6`. Refreshed `vendorHash`; added
-  `env.CGO_CFLAGS = "-std=gnu11"` (same go-gir/GCC14 issue). 后续修复：
-  `display/color_temp.go` 的 `timeZoneFile=/usr/share/zoneinfo/zone1970.tab`
-  → `${tzdata}/share/zoneinfo/zone1970.tab`（新增 tzdata 依赖）。
 - **dde-application-manager** `1.2.19` -> `1.2.45`. cmake/Qt6 + systemd +
   treeland-protocols + libxkbcommon. Removes Debian dpkg config in postInstall.
 - **deepin-service-manager** `1.0.3` -> `1.0.21`. Rewrote from Qt5 to Qt6
@@ -595,6 +590,12 @@ be re-enabled one by one as it is upgraded.
 - **dpa-ext-gnomekeyring** `1.0.1`: abandoned upstream. Removed with an alias
   throw, and dropped from the NixOS module (`DDE_POLKIT_AGENT_PLUGINS_DIRS`
   session var and `requiredPackages`).
+- **startdde** `6.1.6`: 已被 `dde-session` 取代（dde-session 的 debian/changelog
+  1.99.13 起记录 `chore: remove startdde dependency`），上游 6.1.6 后停止开发。
+  其唯一 gschema `com.deepin.dde.display.gschema.xml` 与 dde-daemon 的同名 schema
+  逐字节相同，由 dde-daemon 继续提供。已删除包定义，并从
+  `deepin.nix` 的 `requiredPackages` 和 `dde-gsettings-schemas` 的
+  `gsettingsOverridePackages` 移除。
 
 ## Gotchas
 
@@ -814,7 +815,7 @@ ${DDE_SHELL_*_INSTALL_DIR})`，于是试图往 dde-shell 的只读输出里写�
 `share/gsettings-schemas/<name>/glib-2.0/schemas` 就会让 `cp` 直接失败，而不是
 被静默跳过。所以往列表里加包之前先确认它真的装了 gschema XML。
 
-实测（在已构建的 store 路径上看）：`dde-grand-search`、`startdde`、
+实测（在已构建的 store 路径上看）：`dde-grand-search`、`dde-daemon`、
 `deepin-desktop-schemas`、`gsettings-desktop-schemas` 有；
 `dde-session-shell`、`dde-file-manager`、`dde-tray-loader`、
 `deepin-system-monitor` 没有，已从列表移除。

@@ -147,7 +147,7 @@ in
       with deepin;
       let
         requiredPackages = [
-          pciutils # for dtkcore/startdde
+          pciutils # for dtkcore
           xdotool # for dde-daemon
           glib # for gsettings program / gdbus
           gtk3 # for gtk-launch program
@@ -174,7 +174,6 @@ in
           deepin-wallpapers
           deepin-desktop-base
 
-          startdde
           dde-shell
           dde-launchpad
           dde-session-ui

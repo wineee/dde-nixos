@@ -47,7 +47,7 @@ packages/library/    # DTK + 支撑库（Qt6）
 packages/core/       # 核心组件（dde-session、dde-shell、treeland、ddm…）
 packages/apps/       # 桌面应用
 packages/artwork/    # 主题/图标/壁纸/头像（纯数据）
-packages/go-package/ # Go 服务（dde-daemon、startdde…）
+packages/go-package/ # Go 服务（dde-daemon、dde-api…）
 packages/tools/      # 构建/工具
 nixos-modules/deepin/# NixOS 模块
 docs/                # development.md（维护状态）+ AI-GUIDE.md（详细指南）

@@ -11,7 +11,6 @@
 | dde-daemon | 6.1.108 | dbus service + systemd unit | 大量 `/usr`（已 patch + 精确替换） | dde-daemon.nix 挂载 + 建 deepin-daemon/admin 用户 |
 | deepin-pw-check | 6.0.12 | dbus service + systemd unit + polkit | unit ExecStart（**已修复**） | deepin.nix 挂 dbus + systemd.packages |
 | deepin-desktop-schemas | 6.0.13 | gschema | gschema 默认壁纸路径（已精确替换） | deepin.nix systemPackages |
-| startdde | 6.1.6 | systemd unit + lightdm.conf | tzdata（**已修复**） | deepin.nix systemPackages |
 
 ## 逐包说明
 
@@ -100,15 +99,11 @@
 - **产出**：`share/gsettings-schemas/deepin-desktop-schemas-*/glib-2.0/schemas/`
   （NixOS gschema 标准位置，模块 systemPackages 挂载后由 glib 自动扫描）。
 
-### startdde
-- DDE 会话启动器（display 管理、色温等）。
-- **已修复 bug**：`display/color_temp.go` 的 `timeZoneFile =
-  "/usr/share/zoneinfo/zone1970.tab"` → `${tzdata}/share/zoneinfo/zone1970.tab`
-  （新增 tzdata 依赖）。
-- **硬编码路径**：`/usr/lib/deepin-daemon/dde-touchscreen-dialog`（postPatch
-  已替换）、`/bin/bash`（已替换为 runtimeShell）、`/usr/bin/dbus-send`（已替换）。
-- **产出**：systemd user unit（dde-display-task-refresh-brightness）+ lightdm.conf。
-  模块 `deepin.nix` systemPackages 挂载。
+### startdde（已移除）
+- 已被 `dde-session` 取代（dde-session 的 debian/changelog 在 1.99.13 起
+  记录 `chore: remove startdde dependency`），上游 6.1.6 后停止开发。
+- 其唯一 gschema `com.deepin.dde.display.gschema.xml` 与 dde-daemon 的同名
+  schema 逐字节相同，由 dde-daemon 继续提供，无 schema 丢失。
 
 ## 模块影响清单
 
@@ -118,7 +113,6 @@
 | dde-daemon | ✅ dde-daemon.nix | ✅ dde-daemon.nix | —（上游 6.1.107 起不再产出 udev 规则） | deepin-daemon + deepin-admin-daemon |
 | deepin-pw-check | ✅ deepin.nix | ✅ deepin.nix | — | — |
 | deepin-desktop-schemas | —（gschema，无 unit） | — | — | — |
-| startdde | —（user unit） | — | — | — |
 
 ## 已知遗留
 
